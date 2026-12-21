@@ -1,0 +1,4 @@
+'use client';
+import {useState} from 'react';import Link from 'next/link';import Logo from './Logo';
+const links=[['About','/about'],['Products','/products'],['Services','/services'],['Industries','/industries'],['Manufacturing','/manufacturing'],['Quality','/quality-sustainability'],['Downloads','/downloads'],['Contact','/contact']];
+export default function Header(){const [open,setOpen]=useState(false);return <header className="header"><div className="nav-shell"><Logo/><button className="menu" onClick={()=>setOpen(!open)} aria-expanded={open} aria-label="Toggle navigation"><span/><span/><span/></button><nav className={open?'open':''} aria-label="Main navigation">{links.map(([n,h])=><Link key={h} href={h} onClick={()=>setOpen(false)}>{n}</Link>)}<Link className="nav-cta" href="/request-quote">Request a Quote</Link></nav></div></header>}
